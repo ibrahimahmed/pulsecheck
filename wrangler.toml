@@ -1,0 +1,21 @@
+name = "pulsecheck"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-12-26"
+workers_dev = true
+
+[build]
+command = "worker-build --release"
+
+[triggers]
+crons = ["*/1 * * * *"]
+
+[vars]
+# Only add services you own or are authorised to monitor.
+# Keep this JSON valid; each monitor needs a unique id.
+MONITORS = '[{"id":"website","name":"My Website","url":"https://example.com"},{"id":"api","name":"Public API","url":"https://httpbin.org/status/200"}]'
+SLOW_THRESHOLD_MS = "1200"
+
+[[kv_namespaces]]
+binding = "PULSE_STATE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_YOUR_KV_PREVIEW_NAMESPACE_ID"
